@@ -1,0 +1,1439 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Sagobites - Cookies Anti Stunting</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ==================== VARIABEL & RESET ==================== */
+        :root {
+            --primary: #00f0ff;
+            --secondary: #ff00ff;
+            --accent: #00ff88;
+            --bg-dark: #0a0a0f;
+            --card-bg: rgba(15, 15, 25, 0.7);
+            --text-main: #ffffff;
+            --text-muted: #8892b0;
+            --gradient-main: linear-gradient(135deg, #00f0ff 0%, #ff00ff 50%, #7b2cbf 100%);
+            --gradient-glow: linear-gradient(135deg, rgba(0, 240, 255, 0.3) 0%, rgba(255, 0, 255, 0.3) 100%);
+            --glass-border: 1px solid rgba(0, 240, 255, 0.2);
+            --neon-glow: 0 0 20px rgba(0, 240, 255, 0.5), 0 0 40px rgba(255, 0, 255, 0.3);
+            --glow-pink: 0 0 15px rgba(255, 0, 255, 0.5);
+            --glow-cyan: 0 0 15px rgba(0, 240, 255, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+            width: 100%;
+        }
+
+        /* ==================== BACKGROUND ==================== */
+        .bg-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image:
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        .bg-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(255, 0, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(123, 44, 191, 0.1) 0%, transparent 60%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* ==================== NAVIGASI ==================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(10, 10, 15, 0.95);
+            border-bottom: var(--glass-border);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.1);
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 800;
+            color: white;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo span {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: color 0.3s, text-shadow 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            text-shadow: var(--glow-cyan);
+        }
+
+        .btn-nav {
+            background: var(--gradient-main);
+            color: white;
+            padding: 0.6rem 1.2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            box-shadow: var(--neon-glow);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-nav:hover {
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), 0 0 50px rgba(255, 0, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* ==================== HERO SECTION ==================== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 100px 20px 60px 20px;
+            position: relative;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            color: var(--primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease-out;
+            box-shadow: var(--glow-cyan);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            animation: fadeInUp 1s ease-out;
+            z-index: 1;
+            position: relative;
+        }
+
+        h1 span {
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: transparent;
+            text-shadow: none;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            color: var(--text-muted);
+            font-size: 1rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1.2s ease-out;
+            z-index: 1;
+            padding: 0 10px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: fadeInUp 1.4s ease-out;
+            z-index: 1;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--gradient-main);
+            color: white;
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.95rem;
+            box-shadow: var(--neon-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.6), 0 0 60px rgba(255, 0, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(0, 240, 255, 0.05);
+            color: var(--primary);
+            padding: 0.9rem 1.8rem;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .floating {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.6;
+            animation: float 6s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .f1 {
+            top: 15%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .f2 {
+            top: 20%;
+            right: 10%;
+            animation-delay: 2s;
+            font-size: 3rem;
+        }
+
+        .f3 {
+            bottom: 15%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        /* ==================== MARQUEE ==================== */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 1.2rem 0;
+            background: rgba(0, 240, 255, 0.02);
+            border-top: var(--glass-border);
+            border-bottom: var(--glass-border);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+
+        .marquee-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 60px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.85rem;
+        }
+
+        .marquee-item span {
+            color: var(--primary);
+            font-size: 1rem;
+            text-shadow: var(--glow-cyan);
+        }
+
+        /* ==================== CONTENT GRID ==================== */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: var(--glass-border);
+            border-radius: 20px;
+            padding: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+            width: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+            border-color: rgba(0, 240, 255, 0.4);
+        }
+
+        .bento-hero {
+            grid-column: span 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 350px;
+        }
+
+        .bento-chat {
+            grid-column: span 2;
+            grid-row: span 2;
+            display: flex;
+            flex-direction: column;
+            min-height: 500px;
+        }
+
+        .bento-nutrition {
+            grid-column: span 2;
+            min-height: 450px;
+        }
+
+        .bento-edu {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(0, 240, 255, 0.1) 0%, rgba(255, 0, 255, 0.1) 100%);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .bento-order {
+            grid-column: span 2;
+        }
+
+        .bento-stats {
+            grid-column: span 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .bento-stats:hover {
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        /* Components */
+        .tag {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-right: 5px;
+            color: var(--primary);
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 800;
+            margin: 10px 0;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .feature-pill {
+            background: rgba(0, 240, 255, 0.1);
+            color: var(--primary);
+            padding: 5px 10px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 240, 255, 0.2);
+        }
+
+        /* Chat Components */
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            padding-bottom: 12px;
+            border-bottom: var(--glass-border);
+        }
+
+        .chat-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: var(--gradient-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            box-shadow: var(--neon-glow);
+        }
+
+        #chat-box {
+            flex: 1;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            padding-right: 5px;
+            margin-bottom: 12px;
+            scrollbar-width: thin;
+        }
+
+        .message {
+            padding: 10px 14px;
+            border-radius: 12px;
+            max-width: 90%;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .msg-user {
+            background: linear-gradient(135deg, #ff00ff 0%, #7b2cbf 100%);
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+            box-shadow: var(--glow-pink);
+        }
+
+        .msg-ai {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-input-area {
+            display: flex;
+            gap: 10px;
+            margin-top: auto;
+            flex-direction: column;
+        }
+
+        .input-style {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            outline: none;
+            width: 100%;
+            font-size: 16px;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-style:focus {
+            border-color: var(--primary);
+            box-shadow: var(--glow-cyan);
+        }
+
+        .select-style {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            outline: none;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .select-style option {
+            background: #0a0a0f;
+            color: white;
+        }
+
+        .btn-send {
+            background: var(--gradient-main);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: var(--neon-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.02);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.6), 0 0 50px rgba(255, 0, 255, 0.4);
+        }
+
+        .btn-wa {
+            background: linear-gradient(135deg, #25D366 0%, #00ff88 100%);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 8px;
+            font-size: 16px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .btn-wa:hover {
+            box-shadow: 0 0 25px rgba(37, 211, 102, 0.5);
+            transform: translateY(-2px);
+        }
+
+        /* Nutrition Scanner */
+        .upload-area {
+            border: 2px dashed rgba(0, 240, 255, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary);
+            background: rgba(0, 240, 255, 0.05);
+        }
+
+        .upload-area.dragover {
+            border-color: var(--primary);
+            background: rgba(0, 240, 255, 0.1);
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .upload-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .preview-image {
+            max-width: 100%;
+            max-height: 200px;
+            border-radius: 10px;
+            margin-top: 15px;
+            display: none;
+            border: 2px solid var(--primary);
+        }
+
+        .nutrition-result {
+            margin-top: 20px;
+            display: none;
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .nutrition-item {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 240, 255, 0.2);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .nutrition-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .nutrition-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .nutrition-detail {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .nutrition-detail h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .nutrition-detail p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .analyzing {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .analyzing-spinner {
+            border: 3px solid rgba(0, 240, 255, 0.1);
+            border-top: 3px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        .api-config {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            border: 1px solid rgba(0, 240, 255, 0.2);
+        }
+
+        .api-config label {
+            display: block;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+
+        .api-save-indicator {
+            font-size: 0.75rem;
+            color: var(--accent);
+            margin-top: 5px;
+            display: none;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .api-save-indicator.show {
+            display: flex;
+        }
+
+        .error-message {
+            color: #ff4444;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(255, 68, 68, 0.1);
+            border-radius: 8px;
+            display: none;
+        }
+
+        /* Edukasi */
+        .edu-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .edu-icon {
+            font-size: 1.2rem;
+        }
+
+        .edu-text h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+            color: var(--text-main);
+        }
+
+        .edu-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Stats */
+        .stat-val {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+                padding: 20px;
+            }
+
+            .bento-hero,
+            .bento-chat,
+            .bento-order,
+            .bento-edu,
+            .bento-stats,
+            .bento-nutrition {
+                grid-column: span 1;
+                min-height: auto;
+            }
+
+            .bento-chat {
+                min-height: 450px;
+            }
+
+            .nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 20px;
+            }
+
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-grid"></div>
+    <div class="bg-glow"></div>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">🍪 <span>Sagobites</span></div>
+        <div class="nav-links">
+            <a href="#produk">Produk</a>
+            <a href="#scanner">Scanner Gizi</a>
+            <a href="#edukasi">Edukasi</a>
+            <a href="#chat">AI Chat</a>
+        </div>
+        <a href="#order" class="btn-nav">Beli Sekarang</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="floating f1">🍪</div>
+        <div class="floating f2">🍪</div>
+        <div class="floating f3">🍪</div>
+
+        <div class="hero-badge">🚀 Solusi Stunting Terenak di Indonesia</div>
+        <h1>Bangun Masa Depan <br><span>Dengan Gizi Lezat</span></h1>
+        <p class="hero-desc">Sagobites Cookies. Tinggi Protein (15g), Rendah Kalori, Tanpa Gula. Dibuat untuk anak
+            Indonesia agar tumbuh tinggi, kuat, dan cerdas.</p>
+
+        <div class="hero-cta">
+            <a href="#order" class="btn-primary">🛒 Pesan Sekarang</a>
+            <button onclick="document.getElementById('scanner').scrollIntoView({behavior: 'smooth'})"
+                class="btn-secondary">📷 Scan Makanan</button>
+        </div>
+    </section>
+
+    <!-- Marquee -->
+    <div class="marquee-container">
+        <div class="marquee-content">
+            <div class="marquee-item"><span>⚡</span> PROTEIN TINGGI 15g</div>
+            <div class="marquee-item"><span>🌿</span> PEMANIS ALAMI</div>
+            <div class="marquee-item"><span>🚫</span> BEBAS GULA</div>
+            <div class="marquee-item"><span>👶</span> ANTI STUNTING</div>
+            <div class="marquee-item"><span>⚡</span> PROTEIN TINGGI 15g</div>
+            <div class="marquee-item"><span>🌿</span> PEMANIS ALAMI</div>
+            <div class="marquee-item"><span>🚫</span> BEBAS GULA</div>
+            <div class="marquee-item"><span>👶</span> ANTI STUNTING</div>
+        </div>
+    </div>
+
+    <!-- Bento Grid Content -->
+    <div class="bento-grid">
+
+        <!-- 1. Produk -->
+        <div class="card bento-hero" id="produk">
+            <div>
+                <span class="tag">Best Seller</span>
+                <span class="tag">Terlaris 2024</span>
+                <h2 style="font-size: 1.5rem; margin: 10px 0;">Sagobites Cookies</h2>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">Camilan fungsional tinggi protein untuk
+                    mendukung tumbuh kembang anak.</p>
+                <div class="price">Rp 35.000</div>
+                <div class="features">
+                    <div class="feature-pill">15g Protein</div>
+                    <div class="feature-pill">0g Gula</div>
+                </div>
+            </div>
+            <div style="margin-top: 20px; font-size: 3rem; text-align: right;">🍪</div>
+        </div>
+
+        <!-- 2. AI Chat -->
+        <div class="card bento-chat" id="chat">
+            <div class="chat-header">
+                <div class="chat-avatar">🐛</div>
+                <div>
+                    <h4 style="margin: 0;">Sagoo AI</h4>
+                    <div style="font-size: 11px; color: var(--primary);">● Online</div>
+                </div>
+            </div>
+
+            <div id="chat-box">
+                <div class="message msg-ai">Halo! Saya Sagoo. Saya bisa menjawab pertanyaan apa saja. 🍪</div>
+            </div>
+
+            <div style="margin-bottom: 10px;">
+                <input type="password" id="api-key-input" class="input-style"
+                    placeholder="Masukkan API Key OpenRouter...">
+                <div class="api-save-indicator" id="chat-api-saved">✓ API Key tersimpan</div>
+            </div>
+
+            <div class="chat-input-area" style="flex-direction: column;">
+                <input type="text" id="user-input" class="input-style" placeholder="Ketik pertanyaan..."
+                    onkeydown="if(event.key==='Enter')sendMessage()">
+                <button id="send-btn" onclick="sendMessage()" class="btn-send">Kirim</button>
+            </div>
+        </div>
+
+        <!-- 3. Stats -->
+        <div class="card bento-stats">
+            <div class="stat-val">100%</div>
+            <div class="stat-label">Bahan Alami</div>
+        </div>
+
+        <div class="card bento-stats">
+            <div class="stat-val">15g</div>
+            <div class="stat-label">Protein</div>
+        </div>
+
+        <!-- 4. Nutrition Scanner -->
+        <div class="card bento-nutrition" id="scanner">
+            <h3 style="margin-bottom: 15px; color: var(--primary); font-size: 1.1rem;">📷 Scanner Gizi Makanan</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 15px;">Upload foto makanan untuk
+                analisis kandungan gizinya</p>
+
+            <!-- API Configuration -->
+            <div class="api-config">
+                <label>Pilih Model AI:</label>
+                <select id="ai-model" class="select-style">
+                    <option value="openai/gpt-4o">OpenAI GPT-4o (Vision)</option>
+                    <option value="anthropic/claude-3-opus">Anthropic Claude 3 Opus</option>
+                    <option value="google/gemini-pro-vision">Google Gemini Pro Vision</option>
+                    <option value="openai/gpt-4-turbo">OpenAI GPT-4 Turbo</option>
+                </select>
+
+                <div style="margin-top: 10px;">
+                    <input type="password" id="nutrition-api-key" class="input-style"
+                        placeholder="Masukkan API Key OpenRouter...">
+                    <div class="api-save-indicator" id="nutrition-api-saved">✓ API Key tersimpan</div>
+                </div>
+
+                <div class="error-message" id="error-message"></div>
+            </div>
+
+            <!-- Upload Area -->
+            <div class="upload-area" id="upload-area">
+                <div class="upload-icon">📸</div>
+                <div class="upload-text">Klik atau drag foto makanan di sini</div>
+                <input type="file" id="file-input" accept="image/*" style="display: none;">
+                <img id="preview-image" class="preview-image" alt="Preview">
+            </div>
+
+            <!-- Analyzing Animation -->
+            <div class="analyzing" id="analyzing">
+                <div class="analyzing-spinner"></div>
+                <div style="color: var(--primary);">Menganalisis gambar...</div>
+            </div>
+
+            <!-- Nutrition Result -->
+            <div class="nutrition-result" id="nutrition-result">
+                <h4 style="color: var(--primary); margin-bottom: 10px;">📊 Hasil Analisis Gizi</h4>
+                <div class="nutrition-grid">
+                    <div class="nutrition-item">
+                        <div class="nutrition-value" id="calories">-</div>
+                        <div class="nutrition-label">Kalori (kcal)</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value" id="protein">-</div>
+                        <div class="nutrition-label">Protein (g)</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value" id="carbs">-</div>
+                        <div class="nutrition-label">Karbo (g)</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value" id="fat">-</div>
+                        <div class="nutrition-label">Lemak (g)</div>
+                    </div>
+                    <div class="nutrition-item">
+                        <div class="nutrition-value" id="fiber">-</div>
+                        <div class="nutrition-label">Serat (g)</div>
+                    </div>
+                </div>
+                <div class="nutrition-detail">
+                    <h4>📝 Detail Analisis</h4>
+                    <p id="analysis-text">-</p>
+                </div>
+            </div>
+
+            <button onclick="analyzeImage()" class="btn-send" style="width: 100%; margin-top: 15px;" id="analyze-btn">🔍
+                Analisis Gizi</button>
+        </div>
+
+        <!-- 5. Edukasi -->
+        <div class="card bento-edu" id="edukasi">
+            <h3 style="margin-bottom: 15px; color: var(--primary); font-size: 1.1rem;">📚 Apa itu Stunting?</h3>
+            <div class="edu-item">
+                <div class="edu-icon">🥛</div>
+                <div class="edu-text">
+                    <h4>Pengertian</h4>
+                    <p>Kondisi gagal tumbuh akibat kekurangan gizi kronis.</p>
+                </div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-icon">🥦</div>
+                <div class="edu-text">
+                    <h4>Pencegahan Dini</h4>
+                    <p>Asupan protein sangat penting untuk窜 tinggi badan.</p>
+                </div>
+            </div>
+            <div class="edu-item">
+                <div class="edu-icon">📏</div>
+                <div class="edu-text">
+                    <h4>Solusi</h4>
+                    <p>Sagobites hadir sebagai camilan bergizi tinggi protein.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. Form Order -->
+        <div class="card bento-order" id="order">
+            <h3 style="margin-bottom: 10px;">📝 Form Pemesanan</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px;">Isi data di bawah untuk order
+                via WhatsApp.</p>
+            <div style="display: grid; gap: 10px; margin-top: 10px;">
+                <input type="text" id="nama" class="input-style" placeholder="Nama Lengkap">
+                <input type="text" id="alamat" class="input-style" placeholder="Alamat Pengiriman">
+                <input type="number" id="qty" class="input-style" placeholder="Jumlah Pack" value="1">
+                <button onclick="handleOrder()" class="btn-wa">💬 Pesan via WhatsApp</button>
+            </div>
+        </div>
+
+    </div>
+
+    <footer style="text-align: center; padding: 30px 0; color: var(--text-muted); font-size: 0.8rem;">
+        © 2024 Sagobites Indonesia.
+    </footer>
+
+    <script>
+        // ==========================================
+        // NUTRITION SCANNER - Using OpenRouter API
+        // ==========================================
+        const OPENROUTER_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+
+        const uploadArea = document.getElementById('upload-area');
+        const fileInput = document.getElementById('file-input');
+        const previewImage = document.getElementById('preview-image');
+        const nutritionApiKey = document.getElementById('nutrition-api-key');
+        const aiModel = document.getElementById('ai-model');
+        const errorMessage = document.getElementById('error-message');
+
+        // Click to upload
+        uploadArea.addEventListener('click', () => fileInput.click());
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files && e.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(e.target.files[0]);
+            }
+        });
+
+        // Drag and drop
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                fileInput.files = e.dataTransfer.files;
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    previewImage.src = e.target.result;
+                    previewImage.style.display = 'block';
+                };
+                reader.readAsDataURL(e.dataTransfer.files[0]);
+            }
+        });
+
+        // Show error message
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+        }
+
+        // Hide error message
+        function hideError() {
+            errorMessage.style.display = 'none';
+        }
+
+        // Save config to localStorage - Fixed version with immediate save
+        function saveNutritionApiConfig() {
+            const model = aiModel.value;
+            const key = nutritionApiKey.value.trim();
+
+            if (key) {
+                try {
+                    localStorage.setItem('sagobites_nutrition_api_key', key);
+                    localStorage.setItem('sagobites_ai_model', model);
+                    nutritionApiKey.style.borderColor = '#00ff88';
+
+                    // Show saved indicator
+                    const indicator = document.getElementById('nutrition-api-saved');
+                    indicator.classList.add('show');
+                    setTimeout(() => indicator.classList.remove('show'), 2000);
+                } catch (e) {
+                    console.error('Error saving to localStorage:', e);
+                }
+            }
+        }
+
+        // Load config on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedKey = localStorage.getItem('sagobites_nutrition_api_key');
+            const savedModel = localStorage.getItem('sagobites_ai_model');
+
+            if (savedKey) {
+                nutritionApiKey.value = savedKey;
+                nutritionApiKey.style.borderColor = '#00ff88';
+            }
+            if (savedModel) {
+                aiModel.value = savedModel;
+            }
+        });
+
+        // Save on multiple events to ensure it saves
+        nutritionApiKey.addEventListener('input', saveNutritionApiConfig);
+        nutritionApiKey.addEventListener('change', saveNutritionApiConfig);
+        nutritionApiKey.addEventListener('blur', saveNutritionApiConfig);
+        aiModel.addEventListener('change', saveNutritionApiConfig);
+
+        async function analyzeImage() {
+            // Save first before analyzing
+            saveNutritionApiConfig();
+
+            const apiKey = nutritionApiKey.value.trim() || localStorage.getItem('sagobites_nutrition_api_key');
+            const model = aiModel.value;
+
+            hideError();
+
+            if (!apiKey) {
+                showError('Masukkan API Key OpenRouter terlebih dahulu!');
+                nutritionApiKey.focus();
+                return;
+            }
+
+            if (!fileInput.files || !fileInput.files[0]) {
+                showError('Pilih gambar makanan terlebih dahulu!');
+                return;
+            }
+
+            // Show analyzing
+            document.getElementById('analyzing').style.display = 'block';
+            document.getElementById('nutrition-result').style.display = 'none';
+            document.getElementById('analyze-btn').disabled = true;
+
+            // Convert image to base64
+            const reader = new FileReader();
+            reader.onload = async function (e) {
+                const base64Image = e.target.result.split(',')[1];
+
+                const prompt = `Analisis kandungan nutrisi makanan dalam gambar ini. Berikan respons dalam format JSON dengan fields berikut:
+{
+  "kalori": "jumlah kcal",
+  "protein": "jumlah gram",
+  "karbohidrat": "jumlah gram", 
+  "lemak": "jumlah gram",
+  "serat": "jumlah gram",
+  "detail": "penjelasan detail tentang nilai gizi makanan ini"
+}
+Hanya berikan response JSON saja tanpa teks lain.`;
+
+                try {
+                    const response = await fetch(OPENROUTER_API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${apiKey}`,
+                            'HTTP-Referer': window.location.href,
+                            'X-Title': 'Sagobites Nutrition Scanner'
+                        },
+                        body: JSON.stringify({
+                            model: model,
+                            messages: [
+                                {
+                                    role: 'user',
+                                    content: [
+                                        { type: 'text', text: prompt },
+                                        { type: 'image_url', image_url: { url: `data:image/jpeg;base64,${base64Image}` } }
+                                    ]
+                                }
+                            ],
+                            max_tokens: 1500
+                        })
+                    });
+
+                    const data = await response.json();
+
+                    if (data.choices && data.choices[0].message && data.choices[0].message.content) {
+                        displayNutritionResult(data.choices[0].message.content);
+                    } else if (data.error) {
+                        showError('Error: ' + data.error.message);
+                    } else {
+                        showError('Gagal menganalisis gambar. Cek API key dan saldo.');
+                    }
+                } catch (error) {
+                    showError('Error koneksi: ' + error.message);
+                } finally {
+                    document.getElementById('analyzing').style.display = 'none';
+                    document.getElementById('analyze-btn').disabled = false;
+                }
+            };
+
+            reader.readAsDataURL(fileInput.files[0]);
+        }
+
+        function displayNutritionResult(content) {
+            try {
+                const jsonMatch = content.match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    const nutrition = JSON.parse(jsonMatch[0]);
+
+                    document.getElementById('calories').textContent = nutrition.kalori || '-';
+                    document.getElementById('protein').textContent = nutrition.protein || '-';
+                    document.getElementById('carbs').textContent = nutrition.karbohidrat || '-';
+                    document.getElementById('fat').textContent = nutrition.lemak || '-';
+                    document.getElementById('fiber').textContent = nutrition.serat || '-';
+                    document.getElementById('analysis-text').textContent = nutrition.detail || '-';
+
+                    document.getElementById('nutrition-result').style.display = 'block';
+                }
+            } catch (parseError) {
+                document.getElementById('analysis-text').textContent = content;
+                document.getElementById('nutrition-result').style.display = 'block';
+            }
+        }
+
+        // ==========================================
+        // CHAT FUNCTION - Using OpenRouter (Fixed)
+        // ==========================================
+        const CHAT_API_URL = 'https://openrouter.ai/api/v1/chat/completions';
+        const chatBox = document.getElementById('chat-box');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const apiKeyInput = document.getElementById('api-key-input');
+
+        const SYSTEM_PROMPT = 'Kamu adalah Sagoo, asisten AI ramah. Kamu bisa menjawab pertanyaan APA SAJA. Gunakan bahasa Indonesia dan emoji.';
+
+        let conversationHistory = [{ role: 'system', content: SYSTEM_PROMPT }];
+        const STORAGE_KEY = 'sagobites_api_key';
+
+        function loadApiKey() {
+            const savedKey = localStorage.getItem(STORAGE_KEY);
+            if (savedKey) {
+                apiKeyInput.value = savedKey;
+                apiKeyInput.placeholder = '✓ API Key tersimpan!';
+                apiKeyInput.style.borderColor = '#00ff88';
+            }
+        }
+
+        function saveApiKey(key) {
+            if (!key) return;
+
+            try {
+                localStorage.setItem(STORAGE_KEY, key);
+                apiKeyInput.placeholder = '✓ API Key tersimpan!';
+                apiKeyInput.style.borderColor = '#00ff88';
+
+                // Show saved indicator
+                const indicator = document.getElementById('chat-api-saved');
+                indicator.classList.add('show');
+                setTimeout(() => indicator.classList.remove('show'), 2000);
+            } catch (e) {
+                console.error('Error saving to localStorage:', e);
+            }
+        }
+
+        function getApiKey() {
+            const inputKey = apiKeyInput.value.trim();
+            if (inputKey) {
+                saveApiKey(inputKey);
+                return inputKey;
+            }
+            return localStorage.getItem(STORAGE_KEY);
+        }
+
+        window.addEventListener('DOMContentLoaded', loadApiKey);
+
+        // Save API key on multiple events
+        apiKeyInput.addEventListener('input', function () {
+            if (this.value.trim()) {
+                saveApiKey(this.value.trim());
+            }
+        });
+        apiKeyInput.addEventListener('change', function () {
+            if (this.value.trim()) {
+                saveApiKey(this.value.trim());
+            }
+        });
+        apiKeyInput.addEventListener('blur', function () {
+            if (this.value.trim()) {
+                saveApiKey(this.value.trim());
+            }
+        });
+
+        function addMessage(role, text) {
+            const div = document.createElement('div');
+            div.className = 'message ' + (role === 'user' ? 'msg-user' : 'msg-ai');
+            div.textContent = text;
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function showTyping() {
+            const div = document.createElement('div');
+            div.className = 'message msg-ai';
+            div.id = 'typing-indicator';
+            div.textContent = 'Mengetik...';
+            chatBox.appendChild(div);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        function removeTyping() {
+            const el = document.getElementById('typing-indicator');
+            if (el) el.remove();
+        }
+
+        async function sendMessage() {
+            const text = userInput.value.trim();
+            const currentKey = getApiKey();
+
+            if (!currentKey) {
+                alert('Masukkan API Key OpenRouter dulu di kolom atas ya.\n(Karena ini pertama kali, API key akan otomatis tersimpan untuk kunjungan berikutnya)');
+                apiKeyInput.focus();
+                return;
+            }
+            if (!text) return;
+
+            addMessage('user', text);
+            userInput.value = '';
+            sendBtn.disabled = true;
+
+            conversationHistory.push({ role: 'user', content: text });
+            showTyping();
+
+            try {
+                const response = await fetch(CHAT_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + currentKey,
+                        'HTTP-Referer': window.location.href,
+                        'X-Title': 'Sagobites'
+                    },
+                    body: JSON.stringify({ model: 'openai/gpt-3.5-turbo', messages: conversationHistory })
+                });
+
+                const data = await response.json();
+                removeTyping();
+
+                if (data.choices && data.choices.length > 0) {
+                    const reply = data.choices[0].message.content;
+                    addMessage('assistant', reply);
+                    conversationHistory.push({ role: 'assistant', content: reply });
+                } else if (data.error) {
+                    addMessage('assistant', 'Error: ' + data.error.message);
+                } else {
+                    addMessage('assistant', 'Error: Cek API Key/Saldo.');
+                }
+            } catch (error) {
+                removeTyping();
+                addMessage('assistant', 'Error koneksi.');
+            } finally {
+                sendBtn.disabled = false;
+            }
+        }
+
+        function handleOrder() {
+            const nama = document.getElementById('nama').value;
+            const alamat = document.getElementById('alamat').value;
+            const qty = document.getElementById('qty').value;
+
+            if (!nama || !alamat) { alert('Isi nama & alamat!'); return; }
+
+            const total = qty * 35000;
+            const text = 'Halo Admin! Mau pesan:\n\nProduk: Sagobites\nJumlah: ' + qty + '\nTotal: ' + total + '\n\nNama: ' + nama + '\nAlamat: ' + alamat;
+
+            const waLink = 'https://wa.me/6281234567890?text=' + encodeURIComponent(text);
+            window.open(waLink, '_blank');
+        }
+    </script>
+</body>
+
+</html>
